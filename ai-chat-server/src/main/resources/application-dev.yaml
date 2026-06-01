@@ -1,0 +1,9 @@
+ai-chat:
+    datasource:
+        host: localhost
+        port: 3306
+        database: ai_chat
+        username: root
+        password: zsq029758
+    deepseek:
+      api-key: sk-a5157060f3b94d5c968f40088e3bf770

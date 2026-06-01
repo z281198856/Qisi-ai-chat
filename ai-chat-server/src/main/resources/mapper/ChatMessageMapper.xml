@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.qi.aichatserver.mapper.ChatMessageMapper">
+    <insert id="insert">
+        insert into chat_message
+        (user_id, role, content,session_id) VALUES (#{userId},#{role},#{content},#{sessionId})
+    </insert>
+
+    <select id="history" resultType="com.qi.aichat.entity.ChatMessage">
+        select id, user_id as userId, session_id as sessionId, role, content, create_time as createTime
+        from chat_message
+        where user_id = #{userId}
+        and session_id = #{sessionId}
+        order by create_time asc
+    </select>
+
+    <select id="historyForContext" resultType="com.qi.aichat.entity.ChatMessage">
+        select id, user_id as userId, session_id as sessionId, role, content, create_time as createTime
+        from chat_message
+        where user_id = #{userId}
+        and session_id = #{sessionId}
+        order by create_time desc
+        limit 20
+    </select>
+</mapper>
