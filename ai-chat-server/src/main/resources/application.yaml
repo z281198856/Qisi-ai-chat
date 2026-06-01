@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+  datasource:
+    url: JDBC:mysql://${ai-chat.datasourse.host}:${ai-chat.datasourse.port}/${ai-chat.datasourse.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${ai-chat.datasourse.username}
+    password: ${ai-chat.datasourse.password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+
+deepseek:
+  api-key: ${ai-chat.deepseek.api-key}
+  base-url: https://api.deepseek.com/chat/completions
+  model: deepseek-chat
