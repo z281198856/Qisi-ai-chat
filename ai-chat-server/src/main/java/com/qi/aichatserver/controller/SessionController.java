@@ -6,10 +6,7 @@ import com.qi.aichatcommon.result.Result;
 import com.qi.aichatserver.service.SessionService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -31,5 +28,13 @@ public class SessionController {
         Long userId = Long.valueOf(request.getAttribute("userId").toString());
         List<ChatSession> list= sessionService.list(userId);
         return Result.success(list);
+    }
+
+    @DeleteMapping("/{sessionId}")
+    public Result deleteSession(@PathVariable Long sessionId,HttpServletRequest request) {
+        Long userId = Long.valueOf(request.getAttribute("userId").toString());
+        sessionService.delete(userId,sessionId);
+        return Result.success();
+
     }
 }

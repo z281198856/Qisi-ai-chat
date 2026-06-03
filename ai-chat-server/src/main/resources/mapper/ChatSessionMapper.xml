@@ -17,15 +17,40 @@
    </insert>
 
     <select id="list">
-        select *
+        select id,
+               user_id as userId,
+               title,
+               create_time as createTime,
+               update_time as updateTime
         from chat_session
         where user_id = #{userId}
-        order by create_time desc
+        order by update_time desc
     </select>
 
     <update id="updateTitle">
         update chat_session
         set title = #{title}
+        where id = #{sessionId}
+    </update>
+
+    <select id="getById" resultType="com.qi.aichat.entity.ChatSession">
+        select id,
+               user_id as userId,
+               title,
+               create_time as createTime,
+               update_time as updateTime
+        from chat_session
+        where id = #{id}
+    </select>
+    <delete id="deleteById">
+        delete from chat_session
+        where id = #{sessionId}
+
+    </delete>
+
+    <update id="updateTime">
+        update chat_session
+        set update_time = now()
         where id = #{sessionId}
     </update>
 

@@ -3,6 +3,7 @@ package com.qi.aichatserver.mapper;
 
 import com.qi.aichat.entity.ChatSession;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -10,7 +11,15 @@ import java.util.List;
 public interface ChatSessionMapper {
     void insert(ChatSession chatSession);
 
-    List<ChatSession> list(Long userId);
+    List<ChatSession> list(@Param("userId") Long userId);
 
-    void updateTitle(Long sessionId, String title);
+    void updateTitle(@Param("sessionId") Long sessionId, @Param("title") String title);
+
+
+    ChatSession getById(@Param("id") Long id);
+
+
+    void deleteById(@Param("sessionId") Long sessionId);
+
+    void updateTime(@Param("sessionId") Long sessionId);
 }

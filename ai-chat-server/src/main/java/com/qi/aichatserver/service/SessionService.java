@@ -11,4 +11,6 @@ public interface SessionService {
 
 
     List<ChatSession> list(Long userId);
+
+    void delete(Long userId, Long sessionId);
 }

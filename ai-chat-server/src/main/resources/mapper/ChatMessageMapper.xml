@@ -26,4 +26,10 @@
         order by create_time desc
         limit 20
     </select>
+
+    <delete id="deleteBySessionId">
+        delete from chat_message
+        where session_id = #{sessionId}
+    </delete>
+
 </mapper>

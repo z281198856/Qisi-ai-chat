@@ -1,3 +1,4 @@
+
 ai-chat:
     datasource:
         host: localhost
@@ -5,5 +6,6 @@ ai-chat:
         database: ai_chat
         username: root
         password: zsq029758
+
     deepseek:
-      api-key: sk-a5157060f3b94d5c968f40088e3bf770
+        api-key: sk-a5157060f3b94d5c968f40088e3bf770
